@@ -1,0 +1,21 @@
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go coverage tool, specifically when used with the
+# -o option to specify an output file.
+*.out
+
+# Dependency directories (remove the comment below if you do not commit vendor)
+# vendor/
+
+.env
+
+# Go workspace file
+go.work
