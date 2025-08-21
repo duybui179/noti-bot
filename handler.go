@@ -1,10 +1,13 @@
 package main
 
 import (
+	"database/sql"
 	"encoding/json"
 	"fmt"
 	"net/http"
 	"os"
+
+	_ "github.com/mattn/go-sqlite3"
 )
 
 type FormData struct {
@@ -19,6 +22,42 @@ type Update struct {
 			ID int64 `json:"id"`
 		} `json:"from"`
 	} `json:"message"`
+}
+
+var db *sql.DB
+
+func InitDB() error {
+	var err error
+	db, err = sql.Open("sqlite3", "./users.db")
+	if err != nil {
+		return err
+	}
+	_, err = db.Exec(`CREATE TABLE IF NOT EXISTS users (
+		id INTEGER PRIMARY KEY
+	)`)
+	return err
+}
+
+func saveUserID(userID int64) error {
+	_, err := db.Exec("INSERT OR IGNORE INTO users(id) VALUES(?)", userID)
+	return err
+}
+
+func getUserIDs() ([]string, error) {
+	rows, err := db.Query("SELECT id FROM users")
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var userIDs []string
+	for rows.Next() {
+		var id int64
+		if err := rows.Scan(&id); err != nil {
+			continue
+		}
+		userIDs = append(userIDs, fmt.Sprintf("%d", id))
+	}
+	return userIDs, nil
 }
 
 func webhookHandler(w http.ResponseWriter, r *http.Request) {

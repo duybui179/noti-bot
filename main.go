@@ -10,6 +10,9 @@ import (
 
 func main() {
 	godotenv.Load()
+	if err := InitDB(); err != nil {
+		panic("Không khởi tạo được DB: " + err.Error())
+	}
 	http.HandleFunc("/", formHandler)
 	http.HandleFunc("/webhook", webhookHandler)
 	http.HandleFunc("/users", usersHandler)

@@ -17,6 +17,7 @@
 
 .env
 /test
+users.db
 
 # Go workspace file
 go.work
