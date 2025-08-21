@@ -37,6 +37,11 @@ curl -X POST "http://localhost:8080/notify-users" \
   -H "Content-Type: application/json" \
   -d '{"user_id":123, "message":"Hello from noti-bot!"}'
 
+
+  curl -X POST "http://localhost:8080/notify-users" \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d 'message=Hello from noti-bot!'
+
 curl -X POST "http://localhost:8080/notify-users" \
   -H "Content-Type: application/x-www-form-urlencoded" \
   -d "message=Hello from noti-bot!"
