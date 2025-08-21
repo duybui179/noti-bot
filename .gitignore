@@ -16,6 +16,7 @@
 # vendor/
 
 .env
+/test
 
 # Go workspace file
 go.work
