@@ -98,13 +98,7 @@ func formHandler(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte("OK"))
 	} else {
 		w.Header().Set("Content-Type", "text/html")
-		w.Write([]byte(`
-			<form method="POST">
-				<input name="name" placeholder="Tên"/><br>
-				<input name="phone" placeholder="Số điện thoại"/><br>
-				<button type="submit">Gửi</button>
-			</form>
-		`))
+		http.ServeFile(w, r, "templates/index.html")
 	}
 }
 
